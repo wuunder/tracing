@@ -2,6 +2,7 @@ defmodule Tracing.Sampler do
   @behaviour :otel_sampler
 
   @one_in_hundred ["oban_producers", "oban_jobs"]
+  @untraced_paths ["/version"]
 
   @impl :otel_sampler
   def setup(_sampler_opts) do
@@ -41,6 +42,20 @@ defmodule Tracing.Sampler do
   end
 
   @impl :otel_sampler
+  def should_sample(
+        ctx,
+        _trace_id,
+        _links,
+        _span_name,
+        _span_kind,
+        %{:"url.path" => path},
+        _config
+      )
+      when path in @untraced_paths do
+    span_ctx = :otel_tracer.current_span_ctx(ctx)
+    {:drop, [], :otel_span.tracestate(span_ctx)}
+  end
+
   def should_sample(
         ctx,
         trace_id,
