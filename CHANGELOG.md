@@ -1,5 +1,9 @@
 # Changelog for Tracing v0.1 
 
+## 0.2.6 (2026-12-21)
+
+* Add untraced endpoints and stop tracing `"/version"`
+
 ## 0.2.5 (2026-10-29)
 
 * Update OpenTelemetryExporter to update dependencies

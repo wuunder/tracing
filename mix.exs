@@ -5,7 +5,7 @@ defmodule Tracing.MixProject do
     [
       app: :tracing,
       name: "Tracing",
-      version: "0.2.5",
+      version: "0.2.6",
       elixir: "~> 1.16",
       docs: docs(),
       compilers: Mix.compilers(),
